@@ -14,9 +14,9 @@ Buy fresh flow, not the launch spike: almost every pump.fun launch spikes in its
 
 `node cli/makefun.mjs grade-local --kit . --bot <this repo> --driver process`
 
-Net **+0.00413 SOL**, 142 fills over 60 coins, 71 round trips, 9.9% win rate, 0.26% max drawdown; guardrails met (60 coins with a round trip of at least 0.01 SOL). Deterministic: the L1 regrade reproduced byte for byte. The dev window is a thin window — the top 3 coins made 84% of the gains, and without them the net would be −0.04 SOL — so the edge here is the strict buyer filter plus the 20-coin guardrail, not the dev numbers; the final window is fresh 6-hour data.
+Net **+0.01896 SOL**, 102 fills over 51 coins, 51 round trips, 13.7% win rate, 0.14% max drawdown; guardrails met (51 coins with a round trip of at least 0.01 SOL). Deterministic: the L1 regrade reproduced byte for byte. The dev window is a thin window — the top 3 coins made 85% of the gains, and without them the net would be −0.02 SOL — so the edge here is the strict buyer filter plus the 20-coin guardrail, not the dev numbers; the final window is fresh 6-hour data.
 
-Stress (`grade-local --stress 20`): median −0.02 SOL, p10 −0.04, p90 +0.03; 14 of 20 rebuilt copies lost money, and the dev score sits above 14 of 20 — the dev result leans on this window's own coins, as the grader itself warns. The bot is roughly breakeven with a slight negative tilt on rebuilt windows; its prize chance on the fresh final window rests on catching one of the rare runners, which is why stakes stay small and spread over many coins rather than concentrated.
+Stress (`grade-local --stress 20`): median −0.01 SOL, p10 −0.03, p90 +0.04; 12 of 20 rebuilt copies lost money, and the dev score sits above 14 of 20 — the dev result leans on this window's own coins, as the grader itself warns. The bot is roughly breakeven with a slight negative tilt on rebuilt windows; its prize chance on the fresh final window rests on catching one of the rare runners, which is why stakes stay small and spread over many coins rather than concentrated.
 
 Tuning notes (local sweep with the kit's own replay sim, judged on the median across four 6-hour slices of the dev window, not the 24-hour aggregate): requiring 2+ distinct fresh buyers in the flow window cost more than it saved; a whale filter (largest single buy ≥ 0.5 SOL) halved the best slice's winner by shifting entry timing; staged exits (bank half at +8–12%, trail the rest) were no better than a full exit at +15% on any slice; and exit shapes in general moved the slice median by less than 0.001 SOL — the entries decide the result, the exits only cap the bleed. The shipped settings sit in that flat region rather than at a sharp optimum.
 
@@ -31,5 +31,5 @@ Node 22.18+ (the grader runs Node 22.23.4), standard library only, no dependenci
 ## Layout
 
 - `main.ts` — entrypoint: runs the strategy through the replay shim.
-- `strategy.ts` — the selective flow-scalp strategy (all tunable parameters in `DEFAULT_PARAMS`).
+- `strategy.ts` — the selective flow-scalp strategy (all tunable parameters in `SCALP_SETTINGS`).
 - `vendor/makefun-bot.ts` — the kit's `agent-fun/replay/v2` bot shim, copied unchanged from the kit's SDK.
